@@ -16,11 +16,19 @@ import com.currency_conversion_service.currency_conversion_service.bean.Currency
 @RestController
 public class CurrencyConversionController {
 	
+	
 	//Using Feign Client
 	@Autowired
 	private  CurrencyExchangeProxy currencyExchangeProxy;
 
 	//Using RestTemplate
+	/**
+	 * @author sreekanth
+	 * @param from
+	 * @param to
+	 * @param quantity
+	 * @return
+	 */
 	@GetMapping("/currency-conversion/from/{from}/to/{to}/quantity/{quantity}")
 	public CurrencyConversion calculateCurrencyConversion(
 			@PathVariable String from,
